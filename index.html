@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entendendo a Fé</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Cinzel', serif;
+background:#f4efe6;
+color:#1b1b1b;
+}
+
+/* TOPO */
+header{
+background:#1e2a44;
+color:white;
+padding:16px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-weight:700;
+font-size:20px;
+}
+
+/* MENU */
+.menu{
+position:fixed;
+right:-280px;
+top:0;
+width:260px;
+height:100%;
+background:#1e2a44;
+color:white;
+transition:0.4s;
+padding-top:70px;
+z-index:999;
+}
+
+.menu a{
+display:block;
+padding:15px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid rgba(255,255,255,0.1);
+cursor:pointer;
+}
+
+.menu a:hover{
+background:#b08d2a;
+}
+
+.icon{
+font-size:28px;
+cursor:pointer;
+}
+
+/* PÁGINAS */
+section{
+display:none;
+padding:25px;
+}
+
+.active{
+display:block;
+}
+
+/* HOME */
+.hero{
+text-align:center;
+}
+
+.hero img{
+width:100%;
+max-width:900px;
+border-radius:12px;
+margin-top:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* CARDS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:18px;
+justify-content:center;
+margin-top:20px;
+}
+
+.card{
+width:260px;
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+/* SANTO ABRIR */
+.santo{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#f4efe6;
+overflow:auto;
+z-index:9999;
+padding:20px;
+}
+
+.santo-box{
+max-width:800px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.santo-box img{
+width:100%;
+max-width:350px;
+display:block;
+margin:auto;
+border-radius:12px;
+}
+
+.close{
+position:fixed;
+top:15px;
+right:15px;
+background:#1e2a44;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* LITURGIA */
+.box{
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+line-height:1.8;
+}
+
+/* RESPONSIVO */
+@media(max-width:700px){
+.card{width:95%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Entendendo a Fé</div>
+<div class="icon" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+<a onclick="go('home')">Início</a>
+<a onclick="go('santos')">Santos</a>
+<a onclick="go('liturgia')">Liturgia</a>
+<a onclick="go('vocacao')">Vocação</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h1>Bem-vindo à fé</h1>
+
+<img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80">
+
+<p>Um espaço para conhecer a beleza da Igreja Católica, seus santos e sua liturgia.</p>
+</div>
+</section>
+
+<!-- SANTOS -->
+<section id="santos">
+
+<h1>Santos da Igreja</h1>
+
+<div class="cards">
+
+<div class="card" onclick="openSaint('carlo')">
+<img src="https://upload.wikimedia.org/wikipedia/pt/7/78/Carlo_Acutis.jpg">
+<h3>São Carlo Acutis</h3>
+</div>
+
+<div class="card" onclick="openSaint('pio')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Pio_of_Pietrelcina.jpg">
+<h3>Padre Pio</h3>
+</div>
+
+<div class="card" onclick="openSaint('bento')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Benedict_of_Nursia.jpg">
+<h3>São Bento</h3>
+</div>
+
+</div>
+</section>
+
+<!-- CARLO -->
+<div id="carlo" class="santo">
+<button class="close" onclick="closeSaint()">X</button>
+<div class="santo-box">
+<img src="https://upload.wikimedia.org/wikipedia/pt/7/78/Carlo_Acutis.jpg">
+
+<h2>São Carlo Acutis</h2>
+
+<p>Carlo foi um jovem apaixonado pela Eucaristia e pela internet usada para evangelização.</p>
+<p>Criou um site sobre milagres eucarísticos e ajudava os pobres com simplicidade.</p>
+<p>Chamado de “santo da internet”, morreu aos 15 anos oferecendo sua vida a Deus.</p>
+
+</div>
+</div>
+
+<!-- PIO -->
+<div id="pio" class="santo">
+<button class="close" onclick="closeSaint()">X</button>
+<div class="santo-box">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Pio_of_Pietrelcina.jpg">
+
+<h2>Padre Pio</h2>
+
+<p>Padre Pio foi um frade conhecido pelos estigmas e profunda vida de oração.</p>
+<p>Passava horas atendendo confissões e tinha grande amor pela Eucaristia.</p>
+
+</div>
+</div>
+
+<!-- BENTO -->
+<div id="bento" class="santo">
+<button class="close" onclick="closeSaint()">X</button>
+<div class="santo-box">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Benedict_of_Nursia.jpg">
+
+<h2>São Bento</h2>
+
+<p>Fundador do monaquismo ocidental e da regra “Ora et Labora”.</p>
+<p>Grande símbolo de disciplina espiritual na Igreja.</p>
+
+</div>
+</div>
+
+<!-- LITURGIA -->
+<section id="liturgia">
+<h1>Liturgia da Santa Missa</h1>
+
+<div class="box">
+<p>A Santa Missa é o centro da vida cristã, onde Cristo se faz presente na Eucaristia.</p>
+<p>É dividida em Liturgia da Palavra e Liturgia Eucarística.</p>
+<p>Na Missa, participamos do sacrifício de Jesus na cruz de forma real e espiritual.</p>
+</div>
+
+</section>
+
+<!-- VOCAÇÃO -->
+<section id="vocacao">
+<h1>Vocação</h1>
+<p>Cada pessoa tem um chamado único de Deus para a santidade.</p>
+</section>
+
+<script>
+function toggleMenu(){
+let m=document.getElementById("menu");
+m.style.right = (m.style.right==="0px") ? "-280px" : "0px";
+}
+
+function go(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.getElementById("menu").style.right="-280px";
+}
+
+function openSaint(id){
+document.querySelectorAll(".santo").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+function closeSaint(){
+document.querySelectorAll(".santo").forEach(s=>s.style.display="none");
+}
+</script>
+
+</body>
+</html>
